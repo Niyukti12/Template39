@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entertainment Live</title>
+
+  <style>
+    :root {
+      --maroon: #7a0f17;
+      --maroon-2: #5e0c12;
+      --red: #b21a24;
+      --cream: #e9efdf;
+      --paper: #f7f7f3;
+      --ink: #241b1b;
+      --muted: #8d8d8d;
+      --radius: 16px;
+      --shadow: 0 10px 20px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .06);
+    }
+
+    /* --- Reset / base --- */
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background:
+        radial-gradient(40px 40px at 12% 18%, rgba(0, 0, 0, .06) 20%, transparent 21%) no-repeat,
+        radial-gradient(50px 50px at 78% 40%, rgba(0, 0, 0, .06) 20%, transparent 21%) no-repeat,
+        var(--cream);
+      background-size: 420px 420px, 520px 520px, auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 14px
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin-inline: auto
+    }
+
+    /* --- Top strip --- */
+    .topbar {
+      background: var(--maroon-2);
+      color: #fff;
+      font-size: .875rem;
+    }
+
+    .topbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .35rem 0;
+    }
+
+    .topbar a {
+      opacity: .9
+    }
+
+    .topbar a:hover {
+      opacity: 1;
+      text-decoration: underline
+    }
+
+    /* --- Header --- */
+    header {
+      background:
+        radial-gradient(1200px 200px at 50% -30%, rgba(255, 255, 255, .08), transparent 60%),
+        var(--maroon);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      padding: 1.25rem 0 .75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255, 255, 255, .1);
+      padding: .35rem;
+      border-radius: 999px;
+      width: min(420px, 80%);
+    }
+
+    .search input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      padding: .5rem 1rem;
+    }
+
+    .search input::placeholder {
+      color: #f1d9d9
+    }
+
+    .search button {
+      border: 0;
+      background: #fff;
+      color: var(--maroon);
+      font-weight: 700;
+      padding: .5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* --- Nav --- */
+    nav {
+
+      border-radius: var(--radius);
+      margin: 0 auto 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem;
+      list-style: none;
+      padding: .5rem .75rem;
+      margin: 0;
+    }
+
+    .menu a {
+      display: block;
+      padding: .6rem .9rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+
+    /* --- Hero --- */
+    .hero {
+      margin: 1.25rem 0;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .slider {
+      position: relative;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .slide {
+      height: 280px;
+      border-radius: 12px;
+      background:
+        linear-gradient(to top, rgba(122, 15, 23, .6), rgba(122, 15, 23, .0) 60%),
+        url('group.jpeg') center/cover no-repeat;
+    }
+
+    .slide-caption {
+      position: absolute;
+      left: 28px;
+      bottom: 22px;
+      color: #fff;
+      max-width: 75%;
+    }
+
+    .slide-caption h2 {
+      margin: 0 0 .35rem;
+      font-size: 1.6rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, .35)
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: .5rem;
+      background: #fff;
+      color: var(--maroon);
+      padding: .5rem .9rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .latest-articles {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .latest-articles h3 {
+      margin: .25rem 0 1rem;
+      color: var(--maroon)
+    }
+
+    .articles {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin: 0;
+      display: grid;
+      gap: .4rem
+    }
+
+    .articles li a {
+      color: #333
+    }
+
+    .articles li a:hover {
+      color: var(--red);
+      text-decoration: underline
+    }
+
+    /* --- Main grid --- */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    /* Cards / blocks */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 10px 0px 0px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: .25rem 0 1rem;
+      color: var(--maroon)
+    }
+
+    .media {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: .75rem;
+      align-items: center;
+      padding: 11px 0px 22px 11px;
+      border-radius: 12px;
+      background: var(--paper);
+      margin: .5rem 0;
+      height: 23%;
+
+
+    }
+
+    .thumb {
+      background-image: url("audi.jpeg");
+      background-size: contain;
+      /* image proportion maintain karega */
+      background-repeat: no-repeat;
+      margin: -6px;
+      width: 120px;
+      /* ya jitni chahiye */
+      height: 60px;
+      aspect-ratio: auto;
+      /* natural ratio maintain karega */
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #666;
+    }
+
+    .thumb1 {
+      background-image: url("motu.png");
+      background-size: contain;
+      /* image proportion maintain karega */
+      background-repeat: no-repeat;
+      margin: -6px;
+      width: 120px;
+      /* ya jitni chahiye */
+      height: 60px;
+      aspect-ratio: auto;
+      /* natural ratio maintain karega */
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #666;
+    }
+
+    .thumb2 {
+      background-image: url("audi.jpeg");
+      background-size: contain;
+      /* image proportion maintain karega */
+      background-repeat: no-repeat;
+      width: 120px;
+      /* ya jitni chahiye */
+      height: 60px;
+      aspect-ratio: auto;
+      /* natural ratio maintain karega */
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #666;
+      margin: -6px;
+    }
+
+    .thumb3 {
+      background-image: url("audi.jpeg");
+      background-size: contain;
+      /* image proportion maintain karega */
+      background-repeat: no-repeat;
+
+      width: 120px;
+      /* ya jitni chahiye */
+      height: 60px;
+      aspect-ratio: auto;
+      /* natural ratio maintain karega */
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #666;
+    }
+
+
+    .meta {
+      margin-right: 20px;
+    }
+
+    .meta small {
+      color: var(--muted)
+    }
+
+    .poll {
+      background: var(--red);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow)
+    }
+
+    .poll h3 {
+      color: #fff;
+      margin: .25rem 0 1rem
+    }
+
+    .poll label {
+      display: block;
+      margin: .35rem 0
+    }
+
+    .poll button {
+      margin-top: .6rem;
+      border: 0;
+      border-radius: 999px;
+      padding: .55rem .9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .poll .vote {
+      background: #fff;
+      color: var(--red)
+    }
+
+    .poll .result {
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      margin-left: .35rem
+    }
+
+    /* --- Feature tiles --- */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .tile {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .tile-body {
+      padding: 14px
+    }
+
+    .kicker {
+      font-weight: 800;
+      letter-spacing: .35px;
+      color: #fff;
+      background: var(--red);
+      padding: .4rem .7rem;
+      display: inline-block;
+      border-radius: 999px;
+      margin: -1.4rem 0 0 14px;
+      position: relative
+    }
+
+    .tile p {
+      color: #333;
+      margin: .5rem 0 1rem
+    }
+
+    .tile .btn {
+      display: inline-block;
+      background: var(--maroon);
+      color: #fff;
+      padding: .5rem .9rem;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .tile .btn:hover {
+      opacity: .95
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: var(--maroon);
+      color: #fff;
+    }
+
+    footer .container {
+      padding: 1.1rem 0
+    }
+
+    .foot-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, .15);
+      padding-bottom: .6rem;
+      margin-bottom: .6rem;
+    }
+
+    .foot-top a {
+      padding: .35rem .7rem;
+      border-radius: 999px
+    }
+
+    .foot-top a:hover {
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .copyright {
+      opacity: .9;
+      text-align: center;
+      font-size: .9rem
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 950px) {
+
+      .hero,
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .search {
+        width: 100%
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tiles {
+        grid-template-columns: 1fr
+      }
+
+      .media {
+        grid-template-columns: 86px 1fr
+      }
+
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .75rem
+      }
+
+      .logo {
+        font-size: 1.7rem
+      }
+    }
+
+    .tiles img {
+      width: 100%;
+      /* parent ke width ke hisaab se adjust */
+      height: 360px;
+      /* fix height rakho (aap apne hisaab se change kar sakte ho) */
+      object-fit: cover;
+      /* image crop ho ke box ke andar fit hogi */
+      border-radius: 8px;
+      /* optional rounded corners */
+      display: block;
+      /* gap hatane ke liye */
+    }
+
+    .imge {
+      width: 35% !important;
+      display: content;
+    }
+
+    .cardsss {
+      display: flex;
+      height: 76%;
+      gap: 30px;
+
+    }
+
+    .navnavtop {
+      display: flex;
+      justify-content: center;
+
+    }
+
+    .navnavbottom {
+      display: flex;
+      justify-content: center;
+      margin: -20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Thin top bar -->
+  <div class="topbar">
+    <div class="container">
+      <div>Thursday, Sep 05, 2025</div>
+      <div>
+        <a href="#">Login</a> · <a href="#">Post Blog</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">Entertainment Live</div>
+
+        <form class="search" role="search" aria-label="Site search" onsubmit="return false;">
+          <input type="search" placeholder="Search keyword…" />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+
+    </div>
+
+  </header>
+  <div class="navnavtop">
+    <nav aria-label="Primary" style=" width: 70%; background-color: #7a0f17; color: white; border-radius: 0">
+      <ul class="menu">
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">Music</a></li>
+        <li><a href="#">Newsroom</a></li>
+        <li><a href="#">On-Demand</a></li>
+        <li><a href="#">Expert Advice</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Startups</a></li>
+        <li><a href="#">Offers & Promos</a></li>
+        <li><a href="#">Take a Break</a></li>
+      </ul>
+    </nav>
+  </div>
+  <!-- Hero + latest articles -->
+  <main class="container">
+
+    <section class="hero" aria-label="Featured & latest">
+      <div class="slider">
+        <div class="slide" role="img" aria-label="Featured Entertainment image"></div>
+        <div class="slide-caption">
+          <h2>Make your nights the most happening destination</h2>
+          <p>Be first to know the newest releases, celebrity stories, gigs, screenings and more.</p>
+          <a class="cta" href="#">Start now</a>
+        </div>
+      </div>
+
+      <aside class="latest-articles" aria-label="Latest articles">
+        <h3>Latest Articles</h3>
+        <ul class="articles">
+          <li><a href="#">News: Headline breaking fact checks spin</a></li>
+          <li><a href="#">We bring you the latest in entertainment & celebrity stories</a></li>
+          <li><a href="#">Night-out picks across the city</a></li>
+          <li><a href="#">Exclusive interviews & behind-the-scenes</a></li>
+          <li><a href="#">What’s on your phone – weekly apps</a></li>
+          <li><a href="#">Weekend calendar & collaborations</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Videos + Poll -->
+    <section class="grid" aria-label="Videos and poll">
+      <div class="card" style="background-color: rgba(0,0,0,0.30);">
+        <h3>Latest Videos</h3>
+        <div class="cardsss">
+          <div style="display: contents;">
+            <video
+              src="videoplayback.mp4"
+              width="40%" controls>
+            </video>
+
+          </div>
+          <div>
+
+            <div class="media">
+              <div class="thumb"></div>
+              <div class="meta">
+                <strong>Exclusive Trailer Drop</strong><br>
+                <small>02:13 · Action · HD</small>
+              </div>
+            </div>
+
+            <div class="media">
+              <div class="thumb1"></div>
+              <div class="meta">
+                <strong>Behind the Scenes: Making of Hit Song</strong><br>
+                <small>04:55 · Music · 4K</small>
+              </div>
+            </div>
+            <div class="media">
+              <div class="thumb1"></div>
+              <div class="meta">
+                <strong>Behind the Scenes: Making of Hit Song</strong><br>
+                <small>04:55 · Music · 4K</small>
+              </div>
+            </div>
+
+
+            <div class="media">
+              <div class="thumb2"></div>
+              <div class="meta">
+                <strong>Star Talk with Rising Actor</strong><br>
+                <small>08:22 · Interview</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <aside class="poll" aria-label="Poll">
+        <h3>Latest Poll</h3>
+        <p>What’s your favorite genre of music?</p>
+        <label><input type="radio" name="poll"> Pop</label>
+        <label><input type="radio" name="poll"> Rock</label>
+        <label><input type="radio" name="poll"> Classical</label>
+        <label><input type="radio" name="poll"> Jazz</label>
+        <label><input type="radio" name="poll"> Other</label>
+        <div>
+          <button class="vote" type="button">Vote</button>
+          <button class="result" type="button">Result</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Feature tiles -->
+    <section class="tiles" aria-label="Sections">
+      <article class="tile">
+        <div style="margin: 10px; background-color: rgba(0, 128, 0,0.10);">
+
+          <img alt="" src="music.jpeg">
+
+          <span class="kicker">NEWSROOM</span>
+          <div class="tile-body">
+            <p>Catch the latest in entertainment & celebrity scoops, right as they happen. Get the full experience.</p>
+            <a href="#" class="btn">View All</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div style="margin: 10px; background-color: rgba(0, 128, 0,0.10);">
+          <img alt="" src="girl.jpeg">
+          <span class="kicker">WALLPAPERS</span>
+          <div class="tile-body">
+            <p>Download crisp celebrity & movie stills curated for desktop and mobile. Fresh drops weekly.</p>
+            <a href="#" class="btn">View All</a>
+          </div>
+        </div>
+
+
+      </article>
+
+      <article class="tile">
+        <div style="margin: 10px; background-color: rgba(0, 128, 0,0.10);">
+          <img alt="" src="shadow boy.jpeg">
+          <span class="kicker">GAMES</span>
+          <div class="tile-body">
+            <p>Play quick casual games inspired by entertainment hits. Compete on leaderboards and win goodies.</p>
+            <a href="#" class="btn">View All</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <div class="navnavbottom">
+    <nav aria-label="Primary" style=" width: 70%; background-color: #7a0f17; color: white; border-radius: 0">
+      <ul class="menu">
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">Music</a></li>
+        <li><a href="#">Newsroom</a></li>
+        <li><a href="#">On-Demand</a></li>
+        <li><a href="#">Expert Advice</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Startups</a></li>
+        <li><a href="#">Offers & Promos</a></li>
+        <li><a href="#">Take a Break</a></li>
+      </ul>
+    </nav>
+  </div>
+  <footer>
+    <div class="container">
+
+      <div class="copyright">
+        <strong>Entertainment Live</strong> · © 2025 · Crafted for demo use
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
